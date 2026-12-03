@@ -1,5 +1,6 @@
+# Controller mappings
 
-##### Controller mappings
+![Go2 remote controller](img/go2_rc.png)
 
 The table maps controller shortcuts to high-level `SportClient` commands. Availability depends on the model, firmware, and licenses.
 

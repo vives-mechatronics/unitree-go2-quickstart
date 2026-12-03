@@ -144,7 +144,7 @@ There is no safe universal delay.
 
 ##### Controller mappings
 
-Details in [sdk_go2](sdk_go2.md), which controller instructions map to which `SportsClient` commands. 
+See [Controller mappings](sdk_rc_map.md) for controller shortcuts and their corresponding `SportClient` commands.
 
 ## Orin filesystem
 
