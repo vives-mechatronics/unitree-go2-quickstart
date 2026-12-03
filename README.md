@@ -107,6 +107,8 @@ See [Go2 SDK motion control](sdk_motion.md) for the FSM, V2 motion modes, pose a
 Information on specs, module update, packages etc:
 [Expansion dock config](https://support.unitree.com/home/en/developer/module_update)
 
+- [Disassembly guide for the expansion dock](./expansion-dock-disassembly.md)
+
 
 ### Docker
 
