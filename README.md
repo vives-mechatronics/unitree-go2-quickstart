@@ -113,9 +113,11 @@ Information on specs, module update, packages etc:
 Use Docker for custom installations to keep the Orin system clean.
 Internet access is required for building images.
 
-### Expansion dock backup
+### Expansion dock system backup
 
-See [Orin backup](ORIN_BACKUP.md) for requirements and the complete backup procedure.
+On [Expansion dock config](https://support.unitree.com/home/en/developer/module_update) scroll down to **System Backup**
+
+(See [Orin backup](ORIN_BACKUP.md) for requirements and the complete backup procedure)
 
 ### Internet access TP-Link Archer TX20U Plus on Unitree
 See dedicated guide at https://github.com/vives-mechatronics/nico-sf-embodied-ai-work/blob/master/platforms/unitree-go2/tp-link-campusroam/README.md
