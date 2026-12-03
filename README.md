@@ -1,4 +1,4 @@
-# Unitree Go2 EDU + Orin quickstart
+# Unitree Go2 EDU + Expansion dock quickstart
 
 Getting started with Go2 EDU + expansion dock:
 - interfaces
@@ -146,7 +146,7 @@ There is no safe universal delay.
 
 See [Controller mappings](sdk_rc_map.md) for controller shortcuts and their corresponding `SportClient` commands.
 
-## Orin filesystem
+## Expansion dock architecture
 
 Unitree does not publish a complete inventory of every factory image. A typical installation looks like this:
 
@@ -183,6 +183,10 @@ systemctl list-unit-files --state=enabled
 systemctl --failed
 ```
 
-## Orin backup
+### Docker
+
+Use Docker for custom installations to keep the Orin system clean.
+
+### Expansion dock backup
 
 See [Orin backup](ORIN_BACKUP.md) for requirements and the complete backup procedure.
