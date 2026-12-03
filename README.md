@@ -75,9 +75,7 @@ default password: 123
 ##### Usefull docs
 
 https://support.unitree.com/home/en/developer/SDK_Concepts - startpunt.
-
 https://support.unitree.com/home/en/Go2-W_developer/Operation_guide
-
 https://support.unitree.com/home/en/Algorithm_Practice/fsm (niet exact Go2)
 
 
@@ -94,99 +92,30 @@ https://support.unitree.com/home/en/Algorithm_Practice/fsm (niet exact Go2)
 
 OS: Ubuntu 20.04 or 22.04
 
-WSL2 works but considered **unreliable** : 
+WSL2 works but considered **unreliable** :
 add the file %USERPROFILE%\.wslconfig
-with contents 
+with contents
 ```
 [wsl2]
 networkingMode=mirrored
 ```
 
-##### FSM
-![FSM Mode transition](img/go2_fsm.jpg)
-[FSM & State Machine Transitions](https://support.unitree.com/home/en/Algorithm_Practice/fsm)
-
-##### V2 motion modes
-
-On V2 firmware, `SportModeState.error_code` may contain a motion mode. It is not always an RPC error or API ID.
-
-| Value | Mode |
-|---:|---|
-| `100` | Agile |
-| `1001` | Damping |
-| `1002` | Standing Lock |
-| `1013` | Balance Standing |
-| `1091` | Strike a Pose |
-
-
-
-##### Pose and stopping
-
-The official pose example repeats this sequence:
-
-```text
-Euler(target)
-BalanceStand()
-short pause
-```
-
-On normal exit, send `Euler(0, 0, 0)`. This sets a neutral target. It does not restore the exact starting pose. Wait for the robot and verify its state before changing modes.
-
-Keep these timings separate:
-
-- RPC timeout
-- command-loop interval
-- physical transition timeout
-
-There is no safe universal delay.
-
-`StopMove()` stops the current motion and resets motion parameters. It does not guarantee a neutral pose, joint lock, or relaxed motors. Do not run automatic recovery when the state is unknown, communication is lost, or a motor fails. Hand control to the operator.
-
-##### Controller mappings
-
-See [Controller mappings](sdk_rc_map.md) for controller shortcuts and their corresponding `SportClient` commands.
+See [Go2 SDK motion control](sdk_motion.md) for the FSM, V2 motion modes, pose and stopping behavior, and controller mappings.
 
 ## Expansion dock architecture
 
-Unitree does not publish a complete inventory of every factory image. A typical installation looks like this:
+Information on specs, module update, packages etc:
+[Expansion dock config](https://support.unitree.com/home/en/developer/module_update)
 
-```text
-/
-├── home/
-│   └── unitree/          # User code and optional ROS workspaces
-├── opt/
-│   ├── ros/foxy/         # ROS 2 Foxy, when installed
-│   └── unitree_robotics/ # Possible SDK2 installation location
-├── usr/local/
-│   └── cuda/             # NVIDIA CUDA
-├── etc/
-│   ├── systemd/          # System services
-│   └── NetworkManager/   # Network configuration, including static Ethernet
-├── var/log/              # System and service logs
-└── boot/                 # Kernel, device tree and Jetson boot configuration
-```
-
-### Inspect the actual installation
-
-Connect through SSH and run the following commands to obtain the exact OS version, Jetson version, installed packages, directories and enabled services of your dock:
-
-```bash
-ssh unitree@192.168.123.18
-
-cat /etc/os-release
-uname -a
-cat /etc/nv_tegra_release
-dpkg-query -W | sort
-find /home/unitree -maxdepth 2 -type d | sort
-ls -ld /opt/ros/* /opt/unitree_robotics /usr/local/cuda* 2>/dev/null
-systemctl list-unit-files --state=enabled
-systemctl --failed
-```
 
 ### Docker
 
 Use Docker for custom installations to keep the Orin system clean.
+Internet access is required for building images.
 
 ### Expansion dock backup
 
 See [Orin backup](ORIN_BACKUP.md) for requirements and the complete backup procedure.
+
+### Internet access TP-Link Archer TX20U Plus on Unitree
+See dedicated guide at https://github.com/vives-mechatronics/nico-sf-embodied-ai-work/blob/master/platforms/unitree-go2/tp-link-campusroam/README.md
