@@ -191,6 +191,8 @@ sha256sum unitree_go2_nvme_backup.img.zst \
     > unitree_go2_nvme_backup.img.zst.sha256
 ```
 
+These backup images can be found on the sonic NAS at the location `/iotlab/unitree-go2/expansion-dock-nvme-backup`.
+
 #### Restore
 
 This will destroy all the current data on the NVMe and will bring it back to the state of the backup. Make sure you know what you are doing. Probable also a good idea to make a backup before doing this.
