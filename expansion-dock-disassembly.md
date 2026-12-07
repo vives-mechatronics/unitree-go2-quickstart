@@ -2,6 +2,8 @@
 
 One of the use cases to dismantle the expansion dock is to take an initial backup of the storage device. For this you will need to open the casing.
 
+**Warning !!! Make sure that the robot is turned off and the battery is removed. Also make sure to protect against ESD, especially when handling the PCB or NVMe.**
+
 ## Disassembly
 
 Start by removing the carrier band by loosening the two screws:
@@ -43,6 +45,14 @@ The NVMe can be found right next to the fan:
 ![](img/dock-m2-nvme.jpg)
 
 The storage device is an M.2 2242 NVMe SSD.
+
+### Removing the NVMe
+
+To remove the NVMe, move the fat a bit out of the way and unscrew the little black screw.
+
+![](img/nvme-screw.jpg)
+
+You cannot unplug the fan connector, it seems to be glued in. So now you will need to gently lift up the backside of the NVMe a bit and slowly pull it out of the slot.
 
 ## Assembly
 

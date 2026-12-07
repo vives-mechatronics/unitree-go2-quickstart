@@ -145,6 +145,81 @@ sha256sum --check go2-orin-backup.tar.gz.sha256
 
 Keep at least two copies, with one stored away from the robot and development PC.
 
+## Full NVMe Clone
+
+This method uses a USB adapter to make a bit-for-bit image of the entire NVMe SSD, including its partition table, operating system, and ROS deployment. You can restore the image to the original SSD or, if the NVMe SSD fails, to a compatible replacement. The image does not include the Orin module’s QSPI boot firmware; use the full backup procedure above to capture that as well.
+
+### Requirements
+
+For this you will need an NVMe to USB adapter that support an M.2 2242 NVMe SSD. One we know that works is the [ACT USB-C M.2 NVMe](https://www.coolblue.be/nl/product/957106/act-usb-c-m-2-nvme-pcie-ssd-behuizing.html).
+
+#### NVMe Adapter
+
+To remove the NVMe from the expansion dock, first follow the guide [Expansion Dock (Orin) Disassembly](./expansion-dock-disassembly.md).
+
+![](img/nvme-adapter.jpg)
+
+Put the NVMe card in the adapter:
+
+![](img/nvme-adapter-plugin.jpg)
+
+#### Backup
+
+Make sure you have some disk space left for this. Worst case you will 512GB of free space, but because of the compression it will likely be less. The initial backup we made, required about `16GB` of disk space.
+
+Make sure to double check the device file using `lsblk` and replace the `/dev/sdX` here:
+
+```bash
+sudo apt install zstd
+
+set -o pipefail
+
+sudo dd if=/dev/sdX bs=16M status=progress \
+    | zstd -T0 -3 -o unitree_go2_nvme_backup.img.zst
+```
+
+To check the integrity of the backup:
+
+```bash
+zstd -t unitree_go2_nvme_backup.img.zst
+```
+
+Create a checksum file for future integrity checks:
+
+```bash
+sha256sum unitree_go2_nvme_backup.img.zst \
+    > unitree_go2_nvme_backup.img.zst.sha256
+```
+
+#### Restore
+
+This will destroy all the current data on the NVMe and will bring it back to the state of the backup. Make sure you know what you are doing. Probable also a good idea to make a backup before doing this.
+
+First check the integrity of the backup file:
+
+```bash
+# Checksum
+sha256sum -c unitree_go2_nvme_backup.img.zst.sha256
+
+# Decompresses the entire archive internally and checks for corruption, without writing the uncompressed image to disk.
+zstd -t unitree_go2_nvme_backup.img.zst
+```
+
+Before starting the procedure double check the device file using `lsblk` and replace the `/dev/sdX` here:
+
+```bash
+set -o pipefail
+
+zstd -dc unitree_go2_nvme_backup.img.zst \
+    | sudo dd of=/dev/sdX bs=16M status=progress conv=fsync
+```
+
+Make sure to eject the device safely
+
+```bash
+sudo eject /dev/sdX
+```
+
 ## Compatibility warning
 
 The `-e nvme0n1` option is unavailable in some older JetPack 5.1.1 backup scripts. If the option is rejected, stop and obtain the matching recovery package or BSP from Unitree. Do not patch the scripts or flash a generic BSP without a tested recovery path.
